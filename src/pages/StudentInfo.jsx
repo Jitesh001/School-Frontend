@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Pencil, X, Save, User } from 'lucide-react';
 import toast from 'react-hot-toast';
 import {
-  getStudent, updateStudent, addStudentDocument, deleteStudentDocument
+  getStudent, updateStudent, addStudentDocument, deleteStudentDocument, getFileUrl
 } from '../services/api';
 import { useFetch } from '../hooks/useFetch';
 import Button from '../components/ui/Button';
@@ -71,7 +71,7 @@ export default function StudentInfo() {
       {/* Profile Header */}
       <Card className="mb-6">
         <CardBody className="flex flex-col sm:flex-row items-center gap-6">
-          <Avatar name={fullName} src={student.profile_photo_url} size="xl" />
+          <Avatar name={fullName} src={getFileUrl(student.profile_photo_url)} size="xl" />
           <div className="text-center sm:text-left flex-1">
             <h1 className="text-2xl font-bold text-gray-900">{fullName}</h1>
             <p className="text-gray-500">Standard {student.standard} | {student.email}</p>

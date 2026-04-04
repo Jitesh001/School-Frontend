@@ -1,6 +1,15 @@
 import axios from 'axios';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost/api';
+
+// Converts a relative path like /api/upload/files/... to an absolute URL
+// using the same origin as the API, so images are fetched directly by the browser.
+export const getFileUrl = (path) => {
+  if (!path) return null;
+  if (path.startsWith('http')) return path;
+  const origin = new URL(API_BASE).origin;
+  return `${origin}${path}`;
+};
 
 const api = axios.create({
   baseURL: API_BASE,

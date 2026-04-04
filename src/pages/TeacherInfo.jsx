@@ -4,7 +4,7 @@ import { Pencil, X, Save, Plus, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import {
   getTeacher, updateTeacher, addTeacherSubject, deleteTeacherSubject,
-  addTeacherDocument, deleteTeacherDocument
+  addTeacherDocument, deleteTeacherDocument, getFileUrl
 } from '../services/api';
 import { useFetch } from '../hooks/useFetch';
 import Button from '../components/ui/Button';
@@ -91,7 +91,7 @@ export default function TeacherInfo() {
       {/* Profile Header */}
       <Card className="mb-6">
         <CardBody className="flex flex-col sm:flex-row items-center gap-6">
-          <Avatar name={fullName} src={teacher.profile_photo_url} size="xl" />
+          <Avatar name={fullName} src={getFileUrl(teacher.profile_photo_url)} size="xl" />
           <div className="text-center sm:text-left flex-1">
             <h1 className="text-2xl font-bold text-gray-900">{fullName}</h1>
             <p className="text-gray-500">{teacher.qualification} | {teacher.email}</p>
